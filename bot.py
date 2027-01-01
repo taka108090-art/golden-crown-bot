@@ -202,7 +202,7 @@ def keep_alive():
         httpd.serve_forever()
 
 def main():
-       asyncio.set_event_loop(asyncio.new_event_loop())
+        asyncio.set_event_loop(asyncio.new_event_loop())
     threading.Thread(
         target=keep_alive,
         daemon=True
