@@ -202,13 +202,80 @@ def keep_alive():
         httpd.serve_forever()
 
 def main():
-    threading.Thread(target=keep_alive, daemon=True).start()
+    def main():
+    threading.Thread(
+        target=keep_alive,
+        daemon=True
+    ).start()
     token = os.environ.get("BOT_TOKEN")
     app = Application.builder().token(token).build()
-    app.add_handler(CommandHandler("start", start))
-    app.add_handler(CommandHandler("help", help_cmd))
-    app.add_handler(CommandHandler("setwelcome", setwelcome))
-    app.add_handler(CommandHandler("welcome", welcome_toggle))
-    app.add_handler(CommandHandler("setgoodbye", setgoodbye))
-    app.add_handler(CommandHandler("goodbye", goodbye_toggle))
-    app.add_handler(CommandHandler("cleanservice", clean
+    app.add_handler(
+        CommandHandler("start", start)
+    )
+    app.add_handler(
+        CommandHandler("help", help_cmd)
+    )
+    app.add_handler(
+        CommandHandler("setwelcome", setwelcome)
+    )
+    app.add_handler(
+        CommandHandler("welcome", welcome_toggle)
+    )
+    app.add_handler(
+        CommandHandler("setgoodbye", setgoodbye)
+    )
+    app.add_handler(
+        CommandHandler("goodbye", goodbye_toggle)
+    )
+    app.add_handler(
+        CommandHandler("cleanservice", clean_toggle)
+    )
+    app.add_handler(
+        CommandHandler("filter", filter_cmd)
+    )
+    app.add_handler(
+        CommandHandler("addfilter", addfilter)
+    )
+    app.add_handler(
+        CommandHandler("filters", listfilter)
+    )
+    app.add_handler(
+        CommandHandler("delfilter", delfilter)
+    )
+    app.add_handler(
+        CommandHandler("link", link_cmd)
+    )
+    app.add_handler(
+        CommandHandler("ban", ban_cmd)
+    )
+    app.add_handler(
+        CommandHandler("mute", mute_cmd)
+    )
+    app.add_handler(
+        CommandHandler("unmute", unmute_cmd)
+    )
+    app.add_handler(
+        CommandHandler("warn", warn_cmd)
+    )
+    app.add_handler(
+        CommandHandler("pin", pin_cmd)
+    )
+    app.add_handler(
+        CallbackQueryHandler(
+            check_join,
+            pattern="check_join"
+        )
+    )
+    app.add_handler(
+        MessageHandler(
+            filters.StatusUpdate.ALL,
+            handle_service
+        )
+    )
+    app.add_handler(
+        MessageHandler(
+            filters.ALL & ~filters.COMMAND,
+            check_all_filters
+        )
+    )
+    app.run_polling()
