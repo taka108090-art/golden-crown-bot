@@ -207,7 +207,7 @@ def main():
         target=keep_alive,
         daemon=True
     ).start()
-    token = os.environ.get("BOT_TOKEN")
+        token = os.environ.get("BOT_TOKEN")
     app = Application.builder().token(token).build()
     app.add_handler(
         CommandHandler("start", start)
