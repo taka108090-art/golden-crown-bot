@@ -202,7 +202,6 @@ def keep_alive():
         httpd.serve_forever()
 
 def main():
-    def main():
     threading.Thread(
         target=keep_alive,
         daemon=True
