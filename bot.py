@@ -203,7 +203,7 @@ def keep_alive():
 
 def main():
         asyncio.set_event_loop(asyncio.new_event_loop())
-    threading.Thread(
+        threading.Thread(
         target=keep_alive,
         daemon=True
     ).start()
